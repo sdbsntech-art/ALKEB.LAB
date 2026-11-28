@@ -54,12 +54,16 @@ export const SEO: React.FC<SEOProps> = ({
     // 3. Canonical Link
     const fullCanonicalUrl = `${BASE_URL}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
     let canonicalLink = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
+    if (noindex) {
+      canonicalLink?.remove();
+    } else {
+      if (!canonicalLink) {
+        canonicalLink = document.createElement('link');
+        canonicalLink.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalLink);
+      }
+      canonicalLink.setAttribute('href', fullCanonicalUrl);
     }
-    canonicalLink.setAttribute('href', fullCanonicalUrl);
 
     // 4. Open Graph Meta Tags (WhatsApp, Facebook, LinkedIn)
     setMetaTag('property', 'og:title', fullTitle);
@@ -67,6 +71,10 @@ export const SEO: React.FC<SEOProps> = ({
     setMetaTag('property', 'og:url', fullCanonicalUrl);
     setMetaTag('property', 'og:type', ogType);
     setMetaTag('property', 'og:image', ogImage);
+    setMetaTag('property', 'og:image:secure_url', ogImage);
+    setMetaTag('property', 'og:image:width', '1200');
+    setMetaTag('property', 'og:image:height', '630');
+    setMetaTag('property', 'og:image:alt', fullTitle);
     setMetaTag('property', 'og:site_name', 'Alkeb.lab');
     setMetaTag('property', 'og:locale', 'fr_SN');
 
@@ -77,11 +85,9 @@ export const SEO: React.FC<SEOProps> = ({
     setMetaTag('name', 'twitter:image', ogImage);
     setMetaTag('name', 'twitter:url', fullCanonicalUrl);
 
-    // 6. Local SEO Geo Tags (Sénégal & Dakar)
+    // 6. Local SEO Geo Tags (Pikine, Sénégal)
     setMetaTag('name', 'geo.region', 'SN-DK');
-    setMetaTag('name', 'geo.placename', 'Dakar, Sénégal');
-    setMetaTag('name', 'geo.position', '14.6928;-17.4467');
-    setMetaTag('name', 'ICBM', '14.6928, -17.4467');
+    setMetaTag('name', 'geo.placename', 'Pikine, Sénégal');
 
     // 7. Inject Page-specific JSON-LD structured data
     const scriptId = 'page-json-ld';
@@ -96,6 +102,61 @@ export const SEO: React.FC<SEOProps> = ({
       scriptElement.textContent = JSON.stringify(jsonLd);
     } else if (scriptElement) {
       scriptElement.remove();
+    }
+
+    const breadcrumbId = 'page-breadcrumb-jsonld';
+    let breadcrumbScript = document.getElementById(breadcrumbId) as HTMLScriptElement | null;
+    if (!noindex && canonicalPath) {
+      const segments = canonicalPath.split('/').filter(Boolean);
+      const labels: Record<string, string> = {
+        'a-propos': 'À propos',
+        vision: 'Vision',
+        mission: 'Mission',
+        valeurs: 'Valeurs',
+        philosophie: 'Philosophie',
+        services: 'Services',
+        legaltech: 'LegalTech',
+        cybersecurite: 'Cybersécurité',
+        developpement: 'Développement web et mobile',
+        conseil: 'Conseil numérique',
+        contact: 'Contact',
+        'mentions-legales': 'Mentions légales',
+        'politique-confidentialite': 'Politique de confidentialité',
+        'politique-cookies': 'Politique des cookies',
+        'conditions-utilisation': 'Conditions d’utilisation',
+        'solutions-numeriques-afrique': 'Solutions numériques en Afrique'
+      };
+      const items = [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Accueil',
+          item: `${BASE_URL}/`
+        },
+        ...segments.map((segment, index) => {
+          const path = `/${segments.slice(0, index + 1).join('/')}`;
+          return {
+            '@type': 'ListItem',
+            position: index + 2,
+            name: labels[segment] || segment,
+            item: `${BASE_URL}${path}`
+          };
+        })
+      ];
+
+      if (!breadcrumbScript) {
+        breadcrumbScript = document.createElement('script');
+        breadcrumbScript.id = breadcrumbId;
+        breadcrumbScript.type = 'application/ld+json';
+        document.head.appendChild(breadcrumbScript);
+      }
+      breadcrumbScript.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: items
+      });
+    } else {
+      breadcrumbScript?.remove();
     }
 
     // Scroll smoothly to top on route change

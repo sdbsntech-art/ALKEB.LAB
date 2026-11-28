@@ -1,5 +1,5 @@
 import React from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { SERVICES_DATA } from '../data/services';
 import { 
   Scale, 
@@ -13,13 +13,14 @@ import {
 } from 'lucide-react';
 import { BackButton } from '../components/ui/BackButton';
 import { SEO } from '../components/common/SEO';
+import { NotFoundPage } from './NotFound';
 
 export const ServiceDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const service = SERVICES_DATA.find((s) => s.slug === slug);
 
   if (!service) {
-    return <Navigate to="/services" replace />;
+    return <NotFoundPage />;
   }
 
   const getIcon = (iconName: string) => {

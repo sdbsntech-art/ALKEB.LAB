@@ -45,8 +45,9 @@ export const HomePage: React.FC = () => {
       {/* 1. SEO & Métadonnées complètes */}
       <SEO
         title="Alkeb.lab | LegalTech, informatique et services web au Sénégal"
-        description="Alkeb.lab accompagne les entreprises au Sénégal : logiciels LegalTech, services informatiques, cybersécurité, création de sites web et applications mobiles."
+        description="Entreprise informatique au Sénégal pour l'informatique, la LegalTech, la cybersécurité, le développement web et mobile et la transformation numérique des entreprises africaines."
         canonicalPath="/"
+        keywords="entreprise informatique Sénégal, entreprise LegalTech Sénégal, cybersécurité Sénégal, développement web mobile Afrique, transformation numérique Sénégal"
       />
 
       {/* 2. Intro plein écran avec salutations multilingues (Bienvenue, Dalal ak jàmm, Welcome, أهلاً وسهلاً)

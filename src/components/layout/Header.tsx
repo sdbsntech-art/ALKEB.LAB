@@ -12,7 +12,8 @@ import {
   Layers,
   Sparkles,
   Target,
-  Award
+  Award,
+  Globe2
 } from 'lucide-react';
 
 export const Header: React.FC = () => {
@@ -110,7 +111,8 @@ export const Header: React.FC = () => {
                   location.pathname === '/vision' ||
                   location.pathname === '/mission' ||
                   location.pathname === '/valeurs' ||
-                  location.pathname === '/philosophie'
+                  location.pathname === '/philosophie' ||
+                  location.pathname === '/solutions-numeriques-afrique'
                     ? 'text-[#059669] bg-emerald-50 border border-emerald-200/80 font-bold'
                     : 'text-[#0B1B3D] hover:text-[#10B981] hover:bg-slate-50'
                 }`}
@@ -150,6 +152,12 @@ export const Header: React.FC = () => {
                     className="block px-4 py-2.5 text-sm font-medium text-[#0B1B3D] hover:text-[#10B981] hover:bg-slate-50 transition-colors"
                   >
                     Notre Philosophie
+                  </Link>
+                  <Link
+                    to="/solutions-numeriques-afrique"
+                    className="block px-4 py-2.5 text-sm font-medium text-[#0B1B3D] hover:text-[#10B981] hover:bg-slate-50 transition-colors"
+                  >
+                    Alkeb.lab en Afrique
                   </Link>
                 </div>
               )}
@@ -434,6 +442,14 @@ export const Header: React.FC = () => {
                 >
                   <span className="text-[#10B981] font-bold">#</span>
                   <span>Notre Philosophie (The Standard We Live By)</span>
+                </Link>
+                <Link
+                  to="/solutions-numeriques-afrique"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center space-x-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#10B981] text-sm text-[#0B1B3D] sm:col-span-2"
+                >
+                  <Globe2 className="h-3.5 w-3.5 text-[#10B981]" />
+                  <span>Alkeb.lab en Afrique</span>
                 </Link>
               </div>
             </div>

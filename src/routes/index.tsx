@@ -13,6 +13,7 @@ import { LegalNoticePage } from '../pages/LegalNotice';
 import { PrivacyPolicyPage } from '../pages/PrivacyPolicy';
 import { CookiesPolicyPage } from '../pages/CookiesPolicy';
 import { TermsPage } from '../pages/Terms';
+import { AfricaPage } from '../pages/Africa';
 import { NotFoundPage } from '../pages/NotFound';
 import { AdminLoginPage } from '../pages/admin/AdminLogin';
 import { AdminDashboardPage } from '../pages/admin/AdminDashboard';
@@ -38,6 +39,8 @@ export const AppRoutes: React.FC = () => {
       <Route path="/politique-confidentialite" element={<PrivacyPolicyPage />} />
       <Route path="/politique-cookies" element={<CookiesPolicyPage />} />
       <Route path="/conditions-utilisation" element={<TermsPage />} />
+      <Route path="/solutions-numeriques-afrique" element={<AfricaPage />} />
+      <Route path="/404" element={<NotFoundPage />} />
 
       {/* Admin Space */}
       <Route path="/admin/login" element={<AdminLoginPage />} />

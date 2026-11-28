@@ -40,7 +40,7 @@ export const Footer: React.FC = () => {
             <div className="pt-2 flex flex-wrap items-center gap-3 text-xs text-slate-300">
               <span className="flex items-center font-medium">
                 <MapPin className="w-3.5 h-3.5 mr-1 text-[#10B981]" />
-                Dakar, Sénégal & International
+                Pikine, Sénégal & International
               </span>
               <span className="text-slate-600 hidden sm:inline">•</span>
               <a
@@ -92,6 +92,11 @@ export const Footer: React.FC = () => {
               <li>
                 <Link to="/philosophie" className="hover:text-[#10B981] transition-colors">
                   Notre Philosophie
+                </Link>
+              </li>
+              <li>
+                <Link to="/solutions-numeriques-afrique" className="hover:text-[#10B981] transition-colors">
+                  Alkeb.lab en Afrique
                 </Link>
               </li>
               <li>

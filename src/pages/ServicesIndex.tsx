@@ -35,7 +35,7 @@ export const ServicesIndexPage: React.FC = () => {
         title="LegalTech, Cybersécurité et Développement Web | Alkeb.lab"
         description="Découvrez les services Alkeb.lab au Sénégal : logiciels LegalTech, audit de cybersécurité autorisé, création de sites web et applications mobiles, conseil informatique."
         canonicalPath="/services" 
-        keywords="services informatiques Dakar, LegalTech Sénégal, audit cybersécurité, développement application web Dakar, conseil DSI, transformation numérique"
+        keywords="entreprise informatique Sénégal, entreprise LegalTech Afrique, cybersécurité Sénégal, développement web Afrique, audit de sécurité informatique, société de services numériques Dakar"
       />
       <div className="max-w-6xl mx-auto space-y-12">
         
