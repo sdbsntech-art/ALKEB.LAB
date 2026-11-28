@@ -1,8 +1,9 @@
 import type { ContactSubmission } from '../types';
 import { generateReferenceNumber } from './utils';
 
-export const WEB3FORMS_ACCESS_KEY =
-  import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim() || '';
+// Web3Forms access key for the public contact form.
+// This is a public form identifier, not a server secret; the destination email is configured in Web3Forms.
+export const WEB3FORMS_ACCESS_KEY = '5d56b986-e58d-4ba0-9f74-3a71891c3b85';
 
 export interface SubmitResult {
   success: boolean;
