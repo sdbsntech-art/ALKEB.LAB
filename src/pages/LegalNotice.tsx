@@ -43,7 +43,12 @@ export const LegalNoticePage: React.FC = () => {
               <li><strong>Nom d&apos;activité :</strong> Alekb-lab</li>
               <li><strong>Immatriculation :</strong> Activité en cours de formalisation (RCCM et NINEA en cours d&apos;attribution)</li>
               <li><strong>Adresse :</strong> Pikine, Sénégal</li>
-              <li><strong>Contact électronique :</strong> z.b.private.contact@gmail.com</li>
+              <li>
+                <strong>Contact électronique :</strong>{' '}
+                <a className="text-emerald-700 underline" href="mailto:contact@alkeb-lab.site">contact@alkeb-lab.site</a>
+                {' / '}
+                <a className="text-emerald-700 underline" href="mailto:z.b.private.contact@gmail.com">z.b.private.contact@gmail.com</a>
+              </li>
               <li><strong>Ligne directe / WhatsApp :</strong> +221 76 624 24 58</li>
               <li><strong>Responsable de la publication :</strong> Seydou Bakhayokho</li>
             </ul>

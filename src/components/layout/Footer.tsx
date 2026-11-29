@@ -44,6 +44,14 @@ export const Footer: React.FC = () => {
               </span>
               <span className="text-slate-600 hidden sm:inline">•</span>
               <a
+                href="mailto:contact@alkeb-lab.site"
+                className="flex items-center font-medium hover:text-[#10B981] transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5 mr-1 text-[#10B981]" />
+                contact@alkeb-lab.site
+              </a>
+              <span className="text-slate-600 hidden sm:inline">•</span>
+              <a
                 href="mailto:z.b.private.contact@gmail.com"
                 className="flex items-center font-medium hover:text-[#10B981] transition-colors"
               >

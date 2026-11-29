@@ -134,7 +134,11 @@ export const PrivacyPolicyPage: React.FC = () => {
               <li><strong>Droit à l&apos;effacement :</strong> Demander la suppression définitive de vos données.</li>
             </ul>
             <p className="mt-3">
-              Pour toute demande concernant vos données, contactez l&apos;éditeur à l&apos;adresse : <span className="text-emerald-600 font-semibold">z.b.private.contact@gmail.com</span>. Le numéro de référence peut faciliter la recherche de votre demande.
+              Pour toute demande concernant vos données, contactez l&apos;éditeur à l&apos;adresse{' '}
+              <a className="text-emerald-600 font-semibold underline" href="mailto:contact@alkeb-lab.site">contact@alkeb-lab.site</a>
+              {' ou '}
+              <a className="text-emerald-600 font-semibold underline" href="mailto:z.b.private.contact@gmail.com">z.b.private.contact@gmail.com</a>.
+              {' '}Le numéro de référence peut faciliter la recherche de votre demande.
             </p>
           </section>
 

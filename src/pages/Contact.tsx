@@ -11,7 +11,8 @@ import {
   Clock, 
   FileText,
   MessageCircle,
-  ArrowUpRight
+  ArrowUpRight,
+  Mail
 } from 'lucide-react';
 import { submitContactToWeb3Forms } from '../lib/web3forms';
 import { generateReferenceNumber } from '../lib/utils';
@@ -229,6 +230,29 @@ export const ContactPage: React.FC = () => {
                 className="w-full sm:w-auto px-5 py-2.5 rounded-xl font-bold text-xs text-white bg-[#10B981] hover:bg-[#059669] transition-all flex items-center justify-center gap-2 shadow-sm flex-shrink-0"
               >
                 <span>Démarrer la discussion</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+
+            <div className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+              <div className="flex items-center space-x-3.5">
+                <div className="w-11 h-11 rounded-xl bg-emerald-100 border border-emerald-200 flex items-center justify-center text-[#059669] flex-shrink-0">
+                  <Mail className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-[#0B1B3D] font-display">
+                    Contact par e-mail
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-0.5">
+                    Écrivez-nous directement à contact@alkeb-lab.site
+                  </p>
+                </div>
+              </div>
+              <a
+                href="mailto:contact@alkeb-lab.site"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl font-bold text-xs text-[#0B1B3D] bg-slate-100 hover:bg-emerald-50 hover:text-[#059669] transition-all flex items-center justify-center gap-2 flex-shrink-0"
+              >
+                <span>Envoyer un e-mail</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
